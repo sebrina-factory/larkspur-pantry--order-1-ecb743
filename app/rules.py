@@ -68,3 +68,9 @@ def is_saturday_cutoff_met(day_of_week: str, hour: int, minute: int) -> bool:
 @helper("Returns true if the target meal contains no allergens declared by the subscription.")
 def can_swap_meal(target_meal_allergens: list, subscription_allergens: list) -> bool:
     return not any(allergen in subscription_allergens for allergen in target_meal_allergens)
+
+
+# --- stage: get_missing_item_refund_amount ---
+@helper("Returns the exact refund amount in cents for a missing item.")
+def get_missing_item_refund_amount(item_price_cents: int) -> int:
+    return item_price_cents
