@@ -20,3 +20,22 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
 
 import datetime  # noqa: E402,F401
 import math  # noqa: E402,F401
+
+
+# --- stage: is_thursday_cutoff_met ---
+@helper("Returns true if the change request for a Thursday box is made before Tuesday 18:00.")
+def is_thursday_cutoff_met(day_of_week: str, hour: int, minute: int) -> bool:
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    try:
+        current_day_index = days.index(day_of_week)
+    except ValueError:
+        return False
+
+    cutoff_day_index = days.index("Tuesday")
+
+    if current_day_index < cutoff_day_index:
+        return True
+    elif current_day_index == cutoff_day_index:
+        return (hour, minute) < (18, 0)
+    else:
+        return False
