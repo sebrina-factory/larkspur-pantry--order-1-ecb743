@@ -39,3 +39,26 @@ def is_thursday_cutoff_met(day_of_week: str, hour: int, minute: int) -> bool:
         return (hour, minute) < (18, 0)
     else:
         return False
+
+
+# --- stage: is_saturday_cutoff_met ---
+@helper("Returns true if the change request for a Saturday box is made before Thursday 18:00.")
+def is_saturday_cutoff_met(day_of_week: str, hour: int, minute: int) -> bool:
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    try:
+        current_day_index = days.index(day_of_week)
+    except ValueError:
+        return False
+
+    thursday_index = days.index("Thursday")
+
+    if current_day_index < thursday_index:
+        return True
+    elif current_day_index == thursday_index:
+        if hour < 18 or (hour == 18 and minute == 0):
+            # Wait, the example says Thursday 17:59 is true, 18:00 is false.
+            # So hour < 18, or (hour == 18 and minute == 0) -> 18:00 is false.
+            return hour < 18
+        return False
+    else:
+        return False
